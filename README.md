@@ -35,7 +35,8 @@ This is necessary, as **some addons don't respect the "Play using.." context men
 and will revert to the default player, and others wont display a context menu at all.
 
 Press `Q` to stop an ongoing recording/download.   
-Press `Esc` to exit the download dialog.  
+Press `Esc` to exit the download dialog. 
+
 Default container format is mp4, but you can change it by editing the Options   
 section in ffmpeg.ini to any of the formats supported by ffmpeg, and there are plenty.
 
