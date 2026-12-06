@@ -1,23 +1,19 @@
 # FFmpeg Recorder
 
-I got bored testing different addons in regard to downloading videos in kodi, as none of them seems to work the way i want.
+I got bored testing different addons in regard to downloading videos in kodi, as none of them seems to work the way i want.  
+so i decided to make use of ffmpeg configured as an external player.  
+By doing that it will be avaliable for all addons that has playable links, and the download for most part goes on in the 
+background, so i can continue to use kodi while it is ongoing.
 
-so i decided to make use of ffmpeg configured as an external player.
-
-By doing that it will be avaliable for all addons that has playable links, and the download for most part goes on in the background, so i can continue to use kodi while it is ongoing.
-
-You can even start multiple downloads at the same time if you wish, depending on what source you use.
-
-Added option is now that you can watch while you are downloading, this is especially useful on livestreams.
-
+You can even start multiple downloads at the same time if you wish, depending on what source you use.  
+Added option is now that you can watch while you are downloading, this is especially useful on livestreams.  
 This is done thru a "pipe", so no extra bandwith is being consumed.
 
 So here's how i do it:
 
 Download ffmpeg from here: https://ffmpeg.org/download.html
 
-It's a zip archive, so no installation required, just extract ffmpeg.exe & ffplay.exe to a location of your choice.
-
+It's a zip archive, so no installation required, just extract ffmpeg.exe & ffplay.exe to a location of your choice.  
 They both have to be in the same folder.
 
 For this purpose i have made a custom program to simplify, called FFMPEG_Recorder.exe that you can find a link to at the bottom.
@@ -26,8 +22,7 @@ Download it and put in the same folder as ffmpeg.exe,
 or some other permanent location from where it will work as a "dummy player" before running it.
 
 Now start FFMPEG_Recorder.exe, and point to the location of ffmpeg.exe, 
-after that you will be prompted for a download location for the videos.
-
+after that you will be prompted for a download location for the videos.  
 After execution, 2 xml files will be created in the same folder as FFMPEG_Recorder.exe, 
 that is playercorefactory.xml & playercorefactory2.xml.
 
@@ -39,18 +34,20 @@ toggles between the 2 xml files, making FFMPEG_Recorder.exe default player.
 This is necessary, as **some addons don't respect the "Play using.." context menu** 
 and will revert to the default player, and others wont display a context menu at all.
 
-Press "Q" to stop an ongoing recording/download.
-
+Press `Q` to stop an ongoing recording/download.   
+Press `Esc` to exit the download dialog.  
 Default container format is mp4, but you can change it by editing the Options 
 
 section in ffmpeg.ini to any of the formats supported by ffmpeg, and there are plenty.
 
 In the Options section you can also edit the timestamp switch to off, 
-if you don't like it in the view window.
+if you don't like it in the view window.  
+Recorded video don't have a timestamp.  
+If a recorded video offers subtitles they will be downloaded, to turn this off change  
+subs=yes to subs=no in ffmpeg.ini  
+For live streams also change to subs=no
 
-Recorded video don't have a timestamp.
 
-Delete ffmpeg.ini to restart setup.
 
 Created in Autohotkey
 
