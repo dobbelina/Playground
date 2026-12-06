@@ -54,19 +54,21 @@ Delete ffmpeg.ini to restart setup.
 
 Created in Autohotkey
 
-_Update 2020-12-17 **v1.5**_
- - _"Watch Only" option added_
- - _Added parsing of rtmp links to ffmpeg_
-  - _Added parsing of cookies_
- - _ffmpeg command editable in ffmpeg.ini_
- - _Improved detection of Kodi install location_
+_Update 2026-12-06 **v1.6**_
+ - _Added download of **subtitles** from recorded videos option if available, (Not live streams)_
+ - _Added switch playercorefactory.xml option to external player menu, (As it's own player)_
+  - _Added press `Esc` to exit the download dialog_
+ - _Updated information how to download videos from the You Tube add-on_
 
-If you have installed it before, simply overwrite the old exe with the new one and delete ffmpeg.ini to restart setup.
 
-Download here: https://github.com/dobbelina/Playground/releases/download/v1.5-Windows/FFMPEG_Recorder-v1.5.zip
+If you have installed it before, simply overwrite the old exe with the new one and delete ffmpeg.ini to restart setup.  
+If playercorefactory.xml, playercorefactory2.xml or Instructions.txt are present in the install folder, have them removed  
+so new ones can be written before executing FFMPEG_Recorder.exe the first time.
 
+Download here: [FFMPEG_Recorder.zip](https://github.com/dobbelina/Playground/releases/latest/download/FFMPEG_Recorder.zip)  
+
+![GitHub release (latest by date)](https://img.shields.io/github/downloads/dobbelina/Playground/latest/total)
 ![GitHub Releases (by Release)](https://img.shields.io/github/downloads/dobbelina/Playground/v1.5-Windows/total)
-![GitHub Releases (by Release)](https://img.shields.io/github/downloads/dobbelina/Playground/v1.3-Windows/total)
 
 ## Screenshot
 
