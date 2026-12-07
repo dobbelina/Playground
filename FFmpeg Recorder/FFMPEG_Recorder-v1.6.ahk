@@ -40,6 +40,12 @@ MsgBox, 48, Attention!, ffplay.exe is missing in %binpath%
 FileDelete, %IniName%
 ExitApp
 }
+if !FileExist(binpath . "\ffprobe.exe")
+{
+MsgBox, 48, Attention!, ffprobe.exe is missing in %binpath%
+FileDelete, %IniName%
+ExitApp
+}
 IniWrite, %binpath%\ffplay.exe, %IniName%, Init, ffplay
 FileSelectFolder, OutputVar, , 3, Choose Output Folder
 if OutputVar =
@@ -101,7 +107,12 @@ if (timestamp <> "on")
 Drawtext =
 PathFile := chr(34) . outputfolder . "\" . Datefile . container . chr(34)
 if (subs = "yes")
+{
 SubsFile := "-map 0:s:0 " . chr(34) . outputfolder . "\" . Datefile . "srt" . chr(34)
+SplitPath, ffmpeg,, ffdir
+if StreamHasNoSubs(ffdir . "\ffprobe.exe", Link0, Uagent, Referer, Cookie)
+SubsFile := ""
+}
 Recorder := chr(34) . ffmpeg . chr(34)
 Mplayer := chr(34) . ffplay . chr(34)
 Progress,B2 fs16 c0 zh0  w300 h80 cbBlack,Press "1" Download Only`nPress "2" Download + Watch`nPress "3" Watch Only
@@ -137,6 +148,31 @@ Run, %Mplayer% -fs -autoexit %Uagent% %Referer% %Cookie% -i %Link%
 WinWait, ahk_exe ffplay.exe, , 2
 WinWaitClose, ahk_exe ffplay.exe
 ExitApp
+
+; Returns true ONLY if ffprobe ran successfully and found zero subtitle streams.
+; If ffprobe is missing or fails (bad URL, timeout, 403...), returns false so SubsFile is left alone.
+StreamHasNoSubs(ffprobeExe, url, ua := "", ref := "", cookie := "") {
+    if !FileExist(ffprobeExe)
+        return false
+
+    q   := Chr(34)
+    tmp := A_Temp . "\ffprobe_subs_" . A_TickCount . ".txt"
+    FileDelete, %tmp%
+
+    cmd := q . ffprobeExe . q . " -v error -rw_timeout 15000000"
+         . " -select_streams s -show_entries stream=index -of csv=p=0 "
+         . ua . " " . ref . " " . cookie . " -i " . q . url . q
+
+    RunWait, % ComSpec . " /c " . q . cmd . " > " . q . tmp . q . " 2>nul" . q, , Hide
+    exitCode := ErrorLevel
+
+    FileRead, out, %tmp%
+    FileDelete, %tmp%
+
+    if (exitCode != 0)
+        return false
+    return (Trim(out, " `t`r`n") = "")
+}
 
 UrlDecode(str) {
     pos := 1
