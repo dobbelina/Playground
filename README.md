@@ -14,7 +14,10 @@ So here's how i do it:
 Download ffmpeg from here: [ffmpeg download](https://www.gyan.dev/ffmpeg/builds/ffmpeg-release-essentials.zip) <sup>Permalink</sup>
 
 It's a zip archive, so no installation required, just extract ffmpeg.exe, ffplay.exe & ffprobe.exe to a location of your choice.  
-They all have to be in the same folder.
+They all have to be in the same folder.  
+Also copy [yt-dlp.exe](https://github.com/yt-dlp/yt-dlp/releases/latest/download/yt-dlp.exe) <sup>Permalink</sup> and the JavaScript runtime [deno.exe](https://github.com/denoland/deno/releases/latest/download/deno-x86_64-pc-windows-msvc.zip) <sup>Permalink</sup> into the same folder.  
+yt-dlp.exe is used for download alternative 4 Changing options for yt-dlp is done with the config file yt-dl-config.txt  
+that is located in the install folder.
 
 For this purpose i have made a custom program to simplify, called FFMPEG_Recorder.exe that you can find a link to at the bottom.
 
