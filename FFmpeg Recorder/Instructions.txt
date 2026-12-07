@@ -13,11 +13,15 @@ if you don't like it in the view window.
 Recorded video don't have a timestamp.
 If a recorded video offers subtitles they will be downloaded, to turn this off change
 subs=yes to subs=no in ffmpeg.ini
+
+Changing options for yt-dlp is done with the config file yt-dl-config.txt
+that is located in the install folder.
     
 To download from the youtube addon, adjust it's settings like this:
 Settings=>Advanced=>Support alternative player (Select it)
-Settings=>Advanced=>-Use MPEG-DASH with external player (Select it)
-Change subs=yes to subs=no in ffmpeg.ini
+Settings=>Advanced=>-Use You Tube website urls with external player (Select it)
+Download with option 4, (Download with yt-dlp)
+
 
 Have fun with it!
 
