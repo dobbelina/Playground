@@ -46,7 +46,15 @@ MsgBox, 48, Attention!, ffprobe.exe is missing in %binpath%
 FileDelete, %IniName%
 ExitApp
 }
+if !FileExist(binpath . "\yt-dlp.exe")
+{
+MsgBox, 48, Attention!, yt-dlp.exe is missing in %binpath%
+FileDelete, %IniName%
+ExitApp
+}
 IniWrite, %binpath%\ffplay.exe, %IniName%, Init, ffplay
+IniWrite, %binpath%\yt-dlp.exe, %IniName%, Init, ytdlp
+IniWrite, %A_ScriptDir%\yt-dl-config.txt, %IniName%, Init, ytdlpconfig
 FileSelectFolder, OutputVar, , 3, Choose Output Folder
 if OutputVar =
 {
@@ -63,6 +71,7 @@ FileInstall, playercorefactory.xml, playercorefactory.xml
 FileInstall, playercorefactory2.xml, playercorefactory2.xml
 FileInstall, Switch.ico, Switch.ico
 FileInstall, Instructions.txt, Instructions.txt
+FileInstall, yt-dl-config.txt, yt-dl-config.txt
 if FileExist("C:\Program Files (x86)\Kodi\kodi.exe")
 FileInstall, default.bat, default.bat
 else
@@ -106,18 +115,9 @@ Cookie:= "-cookies " . chr(34) . Cookie0 . chr(34)
 if (timestamp <> "on")
 Drawtext =
 PathFile := chr(34) . outputfolder . "\" . Datefile . container . chr(34)
-if (subs = "yes")
-{
-SplitPath, ffmpeg,, ffdir
-SubIdx := FindTextSubtitle(ffdir . "\ffprobe.exe", Link0, Uagent, Referer, Cookie)
-if (SubIdx != "")
-SubsFile := "-map 0:s:" . SubIdx . " " . chr(34) . outputfolder . "\" . Datefile . "srt" . chr(34)
-else
-SubsFile := ""
-}
 Recorder := chr(34) . ffmpeg . chr(34)
 Mplayer := chr(34) . ffplay . chr(34)
-Progress,B2 fs16 c0 zh0  w300 h80 cbBlack,Press "1" Download Only`nPress "2" Download + Watch`nPress "3" Watch Only
+Progress,B2 fs16 c0 zh0  w340 h105 cbBlack,Press "1" Download Only`nPress "2" Download + Watch`nPress "3" Watch Only`nPress "4" Download with yt-dlp
 Loop {
 If (getKeyState("1", "P")) or (getKeyState("Numpad1", "P"))
 gosub, Label1
@@ -125,6 +125,8 @@ else if (getKeyState("2", "P")) or (getKeyState("Numpad2", "P"))
 gosub, Label2
 else if (getKeyState("3", "P")) or (getKeyState("Numpad3", "P"))
 gosub, Label3
+else if (getKeyState("4", "P")) or (getKeyState("Numpad4", "P"))
+gosub, Label4
 else if (GetKeyState("Escape", "P")) {
 Progress, off
 return
@@ -134,12 +136,14 @@ Sleep 50
 
 label1:
 Progress, off
+gosub, GetSubs
 Cmd := Recorder . " " . Uagent . " " . Referer . " " . Cookie . " -i " . Link . " " . ffcommand . " " . PathFile . " " . SubsFile
 Clipboard := Cmd
 Run, %Cmd%
 ExitApp
 label2:
 Progress, off
+gosub, GetSubs
 Run, %comspec% /c "%Recorder% %Uagent% %Referer% %Cookie% -i %Link% %ffcommand% %PathFile% %SubsFile% -c copy -f mpegts - | %Mplayer% -fs %Drawtext% -autoexit -"
 WinWait, ahk_exe cmd.exe, , 2
 WinWaitClose, ahk_exe cmd.exe
@@ -150,6 +154,46 @@ Run, %Mplayer% -fs -autoexit %Uagent% %Referer% %Cookie% -i %Link%
 WinWait, ahk_exe ffplay.exe, , 2
 WinWaitClose, ahk_exe ffplay.exe
 ExitApp
+
+label4:
+Progress, off
+q := chr(34)
+IniRead, ytdlp, %IniName%, Init, ytdlp
+IniRead, ytcfg, %IniName%, Init, ytdlpconfig
+if !FileExist(ytdlp) or !FileExist(ytcfg)
+{
+MsgBox, 48, Attention!, yt-dlp.exe or its config file was not found.`nDelete %IniName% and run the setup again.
+ExitApp
+}
+SplitPath, ffmpeg,, ffdir
+YtArgs := " --config-locations " . q . ytcfg . q . " --ffmpeg-location " . q . ffdir . q
+if (Uagent0 != "")
+YtArgs .= " --user-agent " . q . Uagent0 . q
+if (Referer0 != "")
+YtArgs .= " --referer " . q . Referer0 . q
+if (Cookie0 != "")
+YtArgs .= " --add-header " . q . "Cookie:" . Cookie0 . q
+; Output folder and file name are added only if the config doesn't set them
+FileRead, cfgtxt, %ytcfg%
+if !RegExMatch(cfgtxt, "m)^\s*(-P|--paths)[\s=]")
+YtArgs .= " -P " . q . outputfolder . q
+if !RegExMatch(cfgtxt, "m)^\s*(-o|--output)[\s=]")
+YtArgs .= " -o " . q . Datefile . "%(ext)s" . q
+YtCmd := q . ytdlp . q . YtArgs . " " . Link
+Clipboard := YtCmd
+Run, %comspec% /c "%YtCmd% || pause"
+ExitApp
+
+GetSubs:
+SubsFile := ""
+if (subs = "yes")
+{
+SplitPath, ffmpeg,, ffdir
+SubIdx := FindTextSubtitle(ffdir . "\ffprobe.exe", Link0, Uagent, Referer, Cookie)
+if (SubIdx != "")
+SubsFile := "-map 0:s:" . SubIdx . " " . chr(34) . outputfolder . "\" . Datefile . "srt" . chr(34)
+}
+return
 
 ; Returns the position (0,1,2...) of the first TEXT-based subtitle track, i.e. the
 ; N to use in "-map 0:s:N". Returns "" if the stream has no usable text subtitles OR if
@@ -200,7 +244,7 @@ FindTextSubtitle(ffprobeExe, url, ua := "", ref := "", cookie := "", timeoutMs :
         codec := ""
         if RegExMatch(A_LoopField, "^\d+,(\w+)", m)
             codec := m1
-        if RegExMatch(codec, "i)^(webvtt|mov_text|subrip|srt|ass|ssa|ttml|text|microdvd|subviewer1?|sami|jacosub|mpl2|pjs|realtext|stl|vplayer)$")
+        if RegExMatch(codec, "i)^(webvtt|mov_text|subrip|srt|ass|ssa|text|microdvd|subviewer1?|sami|jacosub|mpl2|pjs|realtext|stl|vplayer)$")
             return pos
         pos++
     }
