@@ -43,9 +43,9 @@ section in ffmpeg.ini to any of the formats supported by ffmpeg, and there are p
 In the Options section you can also edit the timestamp switch to off, 
 if you don't like it in the view window.  
 Recorded video don't have a timestamp.  
-If a stream offers subtitles they will be downloaded, to turn this off change  
-subs=yes to subs=no in ffmpeg.ini    
-
+If a stream offers subtitles* they will be downloaded, to turn this off change  
+subs=yes to subs=no in ffmpeg.ini      
+<sub>*(Downloading of subtitles uses ffprobe so there can be a small delay before the download starts as the stream needs to be analyzed)</sub>
 
 Created in Autohotkey
 
