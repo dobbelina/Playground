@@ -13,12 +13,10 @@ if you don't like it in the view window.
 Recorded video don't have a timestamp.
 If a recorded video offers subtitles they will be downloaded, to turn this off change
 subs=yes to subs=no in ffmpeg.ini
-For live streams also change to subs=no    
-
+    
 To download from the youtube addon, adjust it's settings like this:
 Settings=>Advanced=>Support alternative player (Select it)
-Settings=>Advanced=>-Use YouTube website urls with external player (Select it)
-Settings=>Advanced=>Use InputStream.Adaptive (De-select it)
+Settings=>Advanced=>-Use MPEG-DASH with external player (Select it)
 Change subs=yes to subs=no in ffmpeg.ini
 
 Have fun with it!
