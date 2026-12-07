@@ -43,16 +43,14 @@ section in ffmpeg.ini to any of the formats supported by ffmpeg, and there are p
 In the Options section you can also edit the timestamp switch to off, 
 if you don't like it in the view window.  
 Recorded video don't have a timestamp.  
-If a recorded video offers subtitles they will be downloaded, to turn this off change  
-subs=yes to subs=no in ffmpeg.ini  
-For live streams also change to subs=no
-
+If a stream offers subtitles they will be downloaded, to turn this off change  
+subs=yes to subs=no in ffmpeg.ini    
 
 
 Created in Autohotkey
 
 _Update 2026-12-06 **v1.6**_
- - _Added download of **subtitles** from recorded videos option if available, (Not live streams)_
+ - _Added download of **subtitles** from recorded videos option if available_
  - _Added switch playercorefactory.xml option to external player menu, (As it's own player)_
  - _Added press `Esc` to exit the download dialog_
  - _Updated information how to download videos from the You Tube add-on_
