@@ -56,8 +56,8 @@ _Update 2026-12-06 **v1.6**_
  - _Updated information how to download videos from the You Tube add-on_
  - _Player string sent to FFmpeg copied to clipboard, (Can be pasted into notepad)_
 
-If you have installed it before, simply overwrite the old exe with the new one and delete ffmpeg.ini to restart setup.  
-If playercorefactory.xml, playercorefactory2.xml or Instructions.txt are present in the install folder, have them removed  
+If you have installed it before, simply overwrite the old exe with the new one and delete ffmpeg.ini to restart setup.    
+If playercorefactory.xml, playercorefactory2.xml or Instructions.txt are present in the install folder, have them removed    
 so new ones can be written before executing FFMPEG_Recorder.exe the first time.
 
 Download here: [FFMPEG_Recorder.zip](https://github.com/dobbelina/Playground/releases/latest/download/FFMPEG_Recorder.zip)  
