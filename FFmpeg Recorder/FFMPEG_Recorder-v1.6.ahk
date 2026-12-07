@@ -108,9 +108,11 @@ Drawtext =
 PathFile := chr(34) . outputfolder . "\" . Datefile . container . chr(34)
 if (subs = "yes")
 {
-SubsFile := "-map 0:s:0 " . chr(34) . outputfolder . "\" . Datefile . "srt" . chr(34)
 SplitPath, ffmpeg,, ffdir
-if StreamHasNoSubs(ffdir . "\ffprobe.exe", Link0, Uagent, Referer, Cookie)
+SubIdx := FindTextSubtitle(ffdir . "\ffprobe.exe", Link0, Uagent, Referer, Cookie)
+if (SubIdx != "")
+SubsFile := "-map 0:s:" . SubIdx . " " . chr(34) . outputfolder . "\" . Datefile . "srt" . chr(34)
+else
 SubsFile := ""
 }
 Recorder := chr(34) . ffmpeg . chr(34)
@@ -149,29 +151,60 @@ WinWait, ahk_exe ffplay.exe, , 2
 WinWaitClose, ahk_exe ffplay.exe
 ExitApp
 
-; Returns true ONLY if ffprobe ran successfully and found zero subtitle streams.
-; If ffprobe is missing or fails (bad URL, timeout, 403...), returns false so SubsFile is left alone.
-StreamHasNoSubs(ffprobeExe, url, ua := "", ref := "", cookie := "") {
+; Returns the position (0,1,2...) of the first TEXT-based subtitle track, i.e. the
+; N to use in "-map 0:s:N". Returns "" if the stream has no usable text subtitles OR if
+; anything goes wrong (ffprobe missing, error, timeout), so SubsFile is cleared and the
+; recording still works. Bitmap tracks (dvb_subtitle, PGS, dvd_subtitle) and teletext
+; are skipped because ffmpeg can't convert them to srt.
+FindTextSubtitle(ffprobeExe, url, ua := "", ref := "", cookie := "", timeoutMs := 15000) {
     if !FileExist(ffprobeExe)
-        return false
+        return ""
 
     q   := Chr(34)
     tmp := A_Temp . "\ffprobe_subs_" . A_TickCount . ".txt"
     FileDelete, %tmp%
 
+    ; The "__OK__" marker is appended only if ffprobe exits successfully, so a
+    ; failed or killed run can never be mistaken for "no subtitles".
     cmd := q . ffprobeExe . q . " -v error -rw_timeout 15000000"
-         . " -select_streams s -show_entries stream=index -of csv=p=0 "
+         . " -select_streams s -show_entries stream=index,codec_name -of csv=p=0 "
          . ua . " " . ref . " " . cookie . " -i " . q . url . q
+         . " > " . q . tmp . q . " 2>nul && echo __OK__>> " . q . tmp . q
 
-    RunWait, % ComSpec . " /c " . q . cmd . " > " . q . tmp . q . " 2>nul" . q, , Hide
-    exitCode := ErrorLevel
+    Run, % ComSpec . " /c " . q . cmd . q, , Hide, pid
+
+    start := A_TickCount
+    Loop {
+        Process, Exist, %pid%
+        if !ErrorLevel
+            break
+        if (A_TickCount - start > timeoutMs) {
+            RunWait, taskkill /PID %pid% /T /F, , Hide
+            FileDelete, %tmp%
+            return ""
+        }
+        Sleep, 100
+    }
 
     FileRead, out, %tmp%
     FileDelete, %tmp%
 
-    if (exitCode != 0)
-        return false
-    return (Trim(out, " `t`r`n") = "")
+    if !InStr(out, "__OK__")
+        return ""
+
+    pos := 0
+    Loop, Parse, out, `n, `r
+    {
+        if (A_LoopField = "" || A_LoopField = "__OK__")
+            continue
+        codec := ""
+        if RegExMatch(A_LoopField, "^\d+,(\w+)", m)
+            codec := m1
+        if RegExMatch(codec, "i)^(webvtt|mov_text|subrip|srt|ass|ssa|ttml|text|microdvd|subviewer1?|sami|jacosub|mpl2|pjs|realtext|stl|vplayer)$")
+            return pos
+        pos++
+    }
+    return ""
 }
 
 UrlDecode(str) {
