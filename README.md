@@ -13,8 +13,8 @@ So here's how i do it:
 
 Download ffmpeg from here: https://ffmpeg.org/download.html
 
-It's a zip archive, so no installation required, just extract ffmpeg.exe & ffplay.exe to a location of your choice.  
-They both have to be in the same folder.
+It's a zip archive, so no installation required, just extract ffmpeg.exe, ffplay.exe & ffprobe.exe to a location of your choice.  
+They all have to be in the same folder.
 
 For this purpose i have made a custom program to simplify, called FFMPEG_Recorder.exe that you can find a link to at the bottom.
 
