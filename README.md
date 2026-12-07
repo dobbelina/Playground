@@ -57,7 +57,7 @@ _Update 2026-12-06 **v1.6**_
  - _Added switch playercorefactory.xml option to external player menu, (As it's own player)_
  - _Added press `Esc` to exit the download dialog_
  - _Updated information how to download videos from the You Tube add-on_
- - _Player string sent to FFmpeg copied to clipboard, (Can be pasted into notepad)_
+ - _Player string sent to FFmpeg or yt-dlp copied to clipboard, (Can be pasted into notepad)_
 
 If you have installed it before, simply overwrite the old exe with the new one and delete ffmpeg.ini to restart setup.    
 If playercorefactory.xml, playercorefactory2.xml or Instructions.txt are present in the install folder, have them removed    
