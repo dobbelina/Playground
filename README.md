@@ -52,7 +52,8 @@ subs=yes to subs=no in ffmpeg.ini
 
 Created in Autohotkey
 
-_Update 2026-12-06 **v1.6**_
+_Update 2026-12-06 **v1.6**_  
+ - _Added download with **yt-dlp**_
  - _Added download of **subtitles** if available_
  - _Added switch playercorefactory.xml option to external player menu, (As it's own player)_
  - _Added press `Esc` to exit the download dialog_
