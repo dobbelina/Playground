@@ -2,7 +2,7 @@
 
 I got bored testing different addons in regard to downloading videos in kodi, as none of them seems to work the way i want.  
 so i decided to make use of ffmpeg configured as an external player.  
-By doing that it will be avaliable for all addons that has playable links, and the download for most part goes on in the 
+By doing that it will be available for all addons that has playable links, and the download for most part goes on in the 
 background, so i can continue to use kodi while it is ongoing.
 
 You can even start multiple downloads at the same time if you wish, depending on what source you use.  
@@ -79,11 +79,11 @@ Download here: [FFMPEG_Recorder.zip](https://github.com/dobbelina/Playground/rel
 
 So what does it do?
 
-It checks the colour on 2 different coordinates every 2 seconds on the screen.
+It checks the color on 2 different coordinates every 2 seconds on the screen.
 
 As soon as a video or stream cuts of or ends it hits p, (Play) resuming whatever you are watching,
 
-as the colour of your 2 screen coordinates will match.
+as the color of your 2 screen coordinates will match.
 
 When executed the first time the user can input what command to send to kodi,(p = play)
 
