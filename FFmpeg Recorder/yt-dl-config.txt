@@ -1,0 +1,5 @@
+-N 4
+-f 'bv*[ext=mp4]+(ba[ext=m4a][language^=en]/ba[language^=en]/ba[ext=m4a]/ba)/b[ext=mp4]/bv*+(ba[language^=en]/ba)/b'
+--write-subs
+--sub-langs 'all,-live_chat'
+--restrict-filenames
