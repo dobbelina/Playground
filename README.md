@@ -7,7 +7,7 @@ background, so i can continue to use kodi while it is ongoing.
 
 You can even start multiple downloads at the same time if you wish, depending on what source you use.  
 Added option is now that you can watch while you are downloading, this is especially useful on livestreams.  
-This is done thru a "pipe", so no extra bandwith is being consumed.
+This is done thru a "pipe", so no extra bandwidth is being consumed.
 
 So here's how i do it:
 
